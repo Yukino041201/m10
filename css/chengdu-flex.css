@@ -1,0 +1,261 @@
+/* =========================================================================
+   安逸成都 · 成都文旅宣传页  样式表
+   技术要点：全程使用 Flex 弹性布局，不使用 Grid、float。
+   布局三大件：主轴(flex-direction + justify-content)、侧轴(align-items/align-content)、换行(flex-wrap)。
+   配色：主色 #008B74(青绿) · 辅助色 #F27C38(暖橙) · 底色 #FAF6EE(浅米白)
+   ========================================================================= */
+
+/* ---------- 全局变量与基础重置 ---------- */
+:root{
+  --green:#008B74;          /* 主色：青绿 */
+  --green-d:#006b59;        /* 青绿 · 深 */
+  --green-l:#e3f3ee;        /* 青绿 · 浅(底色) */
+  --orange:#F27C38;         /* 辅助色：暖橙 */
+  --orange-l:#fdeee2;       /* 暖橙 · 浅底 */
+  --cream:#FAF6EE;          /* 页面底色：浅米白 */
+  --text:#3f5147;           /* 正文配色 */
+  --muted:#8b9a90;          /* 次要文字 */
+  --line:#e7e2d6;           /* 分隔线 */
+  --radius:16px;            /* 卡片圆角 */
+  --shadow:0 10px 26px rgba(70,90,70,.10);  /* 柔和阴影 */
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
+body{font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;background:var(--cream);color:var(--text);line-height:1.75;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+section{width:100%;max-width:1100px;margin:0 auto;padding:64px 22px 8px}
+.sec-head{text-align:center;margin-bottom:38px}
+.sec-head .tag{display:inline-block;background:var(--orange-l);color:var(--orange);border:1px solid #f7d5bd;border-radius:999px;padding:3px 18px;font-size:13px;font-weight:700;letter-spacing:3px}
+.sec-head h2{font-size:clamp(24px,3.2vw,32px);margin-top:12px;color:var(--green-d);letter-spacing:1px}
+.sec-head p{color:var(--muted);font-size:14.5px;margin-top:8px}
+.sec-head em{color:var(--orange);font-style:normal}
+
+/* =========================================================================
+   ① 顶部导航 —— Flex 横向布局
+   ========================================================================= */
+.nav{position:fixed;top:0;left:0;right:0;z-index:999;background:rgba(255,253,248,.94);box-shadow:0 2px 14px rgba(80,90,80,.08)}
+/* 导航容器：第一个 flex 案例 —— 主轴水平排布(默认 flex-direction:row)，
+   justify-content:space-between 让"logo 在左、菜单在右"；
+   align-items:center 让二者在侧轴方向垂直居中。 */
+.nav-inner{
+  max-width:1100px;margin:0 auto;height:70px;padding:0 22px;
+  display:flex;                 /* 开启弹性布局 */
+  flex-direction:row;           /* 主轴方向：水平 → */
+  justify-content:space-between;/* 主轴分配：两端留白、元素分散两端(logo左/菜单右) */
+  align-items:center;           /* 侧轴对齐：垂直居中 */
+}
+.logo{font-size:21px;font-weight:800;color:var(--green);letter-spacing:1px}
+.logo i{font-style:normal;color:var(--orange)}
+/* 菜单内部：也是 flex 横向排列的导航链接组 */
+.menu{
+  display:flex;                 /* 开启弹性布局 */
+  flex-direction:row;           /* 主轴：水平 → */
+  justify-content:flex-start;   /* 主轴起点对齐 */
+  align-items:center;           /* 侧轴：垂直居中 */
+  gap:6px;                      /* 菜单项间距 */
+}
+.menu a{font-size:15px;padding:8px 15px;border-radius:999px;color:var(--text);transition:.22s}
+.menu a:hover{background:var(--green);color:#fff}
+.menu a.on{background:var(--orange);color:#fff}
+
+/* =========================================================================
+   ② 首屏 Banner —— 图片上实现文字水平垂直居中
+   ========================================================================= */
+.banner{width:100%;max-width:none;padding:0;margin:0;height:88vh;min-height:420px;position:relative;overflow:hidden}
+.banner img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* 半透明罩，让文字更清晰 */
+.banner .mask{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,60,48,.25),rgba(0,60,48,.45))}
+/* Banner 内容盒子：第二个 flex 案例 —— justify-content + align-items 双轴居中 */
+.banner-inner{
+  position:relative;z-index:2;height:100%;color:#fff;text-align:center;
+  display:flex;                 /* 开启弹性布局 */
+  flex-direction:column;        /* 主轴方向：垂直 ↓(文字自上而下排列) */
+  justify-content:center;       /* 主轴居中：上下的内容垂直居中 */
+  align-items:center;           /* 侧轴居中：水平居中 */
+  padding:0 22px;
+}
+.banner-inner .kicker{letter-spacing:8px;font-size:14px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.5);padding:6px 22px;border-radius:999px}
+.banner-inner h1{font-family:"STKaiti","KaiTi",serif;font-size:clamp(34px,5.5vw,58px);letter-spacing:3px;margin-top:20px}
+.banner-inner h1 b{color:#ffd9a3}
+.banner-inner p{max-width:620px;margin-top:16px;font-size:16px;color:#f3efe6}
+.banner-inner .btn{margin-top:28px;display:inline-flex;align-items:center;gap:8px;background:var(--orange);color:#fff;padding:12px 30px;border-radius:999px;font-size:15px;font-weight:700;transition:.25s}
+.banner-inner .btn:hover{background:var(--green);transform:translateY(-2px)}
+
+/* =========================================================================
+   ②·补充 文旅视频 —— Flex 居中的播放容器
+   ========================================================================= */
+/* 视频盒子：Flex 列容器，主轴/侧轴双轴居中，让播放器水平垂直居中 */
+.video-box{
+  width:100%;max-width:900px;margin:0 auto;
+  display:flex;                 /* 开启弹性布局 */
+  flex-direction:column;        /* 主轴：垂直 ↓ */
+  justify-content:center;       /* 主轴居中 */
+  align-items:center;           /* 侧轴居中 */
+  gap:16px;
+}
+/* 播放器外壳：保持 16:9 比例，圆角裁切，flex 居中背景 */
+.video-wrap{
+  width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:var(--radius);
+  box-shadow:var(--shadow);background:#10231d;
+  display:flex;                 /* 开启弹性布局 */
+  justify-content:center;       /* 主轴居中 */
+  align-items:center;           /* 侧轴居中 */
+}
+.video-wrap iframe{width:100%;height:100%;border:0}
+/* 视频下方说明：flex 横向 + 居中 */
+.video-tip{
+  display:flex;flex-direction:row;justify-content:center;align-items:center;
+  gap:6px;color:var(--muted);font-size:13px;flex-wrap:wrap;
+}
+
+/* =========================================================================
+   ③ 景点推荐 & ④ 美食推荐 —— 通用卡片区(Flex 自动换行布局)
+   ========================================================================= */
+/* 卡片容器：核心 flex —— 主轴水平 + 允许换行(flex-flow:row wrap 等价
+   flex-direction:row + flex-wrap:wrap)，窗口变窄时光标自动落到下一行。 */
+.card-list{
+  display:flex;                 /* 开启弹性布局 */
+  flex-flow:row wrap;           /* flex 简写组合：主轴方向=row(水平) + 换行=wrap */
+  justify-content:center;       /* 主轴方向居中 */
+  align-items:stretch;          /* 侧轴对齐：让同行的卡片等高 */
+  gap:26px;                     /* 卡片间距 */
+}
+/* 卡片：flex 简写 flex:0 0 240px → (flex-grow:0 不放大 | flex-shrink:0 不缩小 | flex-basis:240px 基础宽240px)。
+   固定尺寸 + 容器 wrap，窗口缩小时自动换行适配。 */
+.card{
+  flex:0 0 240px;               /* flex 简写知识点：grow / shrink / basis */
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);transition:.28s;
+  display:flex;                 /* 卡片内部也用 flex 纵向排列 */
+  flex-direction:column;        /* 主轴：垂直 ↓ */
+  align-items:center;           /* 侧轴：水平居中 */
+  text-align:center;
+}
+/* hover 交互：轻微上浮 + 阴影加深 */
+.card:hover{transform:translateY(-7px);box-shadow:0 18px 40px rgba(70,90,70,.16)}
+.card img{width:100%;height:170px;object-fit:cover;transition:.4s}
+.card:hover img{transform:scale(1.05)}
+.card .pict{overflow:hidden;width:100%}
+.card .cron{width:100%;padding:6px 0;background:var(--orange-l);color:var(--orange);font-size:12.5px;font-weight:700;letter-spacing:2px}
+.card-body{padding:18px 16px 20px}
+.card-body h3{font-size:18px;color:var(--green-d)}
+.card-body .stars{color:#f5a623;font-size:13px;letter-spacing:2px;margin-top:4px}
+.card-body p{font-size:13.5px;color:var(--muted);margin-top:8px;min-height:40px}
+/* 卡片底部标签 */
+.card-body .meta{
+  margin-top:12px;display:flex;flex-direction:row;justify-content:center;
+  align-items:center;gap:6px;flex-wrap:wrap;
+}
+.card-body .meta span{font-size:12px;background:var(--green-l);color:var(--green);padding:2px 10px;border-radius:999px}
+.card-body .tagline{margin-top:12px;display:flex;justify-content:center;align-items:center;gap:6px;color:var(--orange);font-size:13px;font-weight:700}
+
+/* =========================================================================
+   ⑤·补充 文化 / 贴士等无图卡片的"图标顶" —— Flex 水平垂直居中
+   ========================================================================= */
+.card .ico-top{
+  width:100%;height:104px;
+  display:flex;                 /* 开启弹性布局 */
+  flex-direction:row;           /* 主轴：水平 → */
+  justify-content:center;       /* 主轴居中 */
+  align-items:center;           /* 侧轴居中 */
+  font-size:50px;
+  background:linear-gradient(135deg,var(--green-l),#f0faf6);
+}
+.card.c2 .ico-top{background:linear-gradient(135deg,var(--orange-l),#fdf6ee)}  /* 间隔配色变暖橙 */
+/* 行程卡片内的小列表：flex 纵向排列、左侧对齐 */
+.plan-list{
+  list-style:none;margin:10px 0 0;padding:0;width:100%;text-align:left;
+  display:flex;                 /* 开启弹性布局 */
+  flex-direction:column;        /* 主轴：垂直 ↓ */
+  justify-content:flex-start;   /* 主轴起点对齐 */
+  align-items:flex-start;       /* 侧轴起点对齐 */
+  gap:4px;
+}
+.plan-list li{font-size:13.5px;color:var(--text);display:flex;align-items:center;gap:6px}
+
+/* =========================================================================
+   ⑧ 视觉优化：卡片入场动画 · Banner 下滑提示 · 返回顶部按钮
+   ========================================================================= */
+/* 入场动画：卡片与标题从下方渐显上移（纯 CSS，无需依赖 JS） */
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.sec-head{animation:rise .6s ease both}
+.card{animation:rise .55s ease both}
+.card:nth-child(2){animation-delay:.07s}
+.card:nth-child(3){animation-delay:.14s}
+.card:nth-child(4){animation-delay:.21s}
+.card:nth-child(5){animation-delay:.28s}
+.card:nth-child(6){animation-delay:.35s}
+/* Banner 底部下滑提示：flex 居中 + 上下浮动动画 */
+.scroll-hint{
+  margin-top:26px;display:flex;flex-direction:row;justify-content:center;
+  align-items:center;gap:6px;font-size:13px;color:rgba(255,255,255,.85);animation:bob 2s infinite;
+}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+/* 返回顶部按钮：默认隐藏，滚动后显示 */
+#topBtn{position:fixed;right:22px;bottom:24px;width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;background:var(--green);color:#fff;font-size:18px;box-shadow:0 8px 20px rgba(0,139,116,.4);opacity:0;visibility:hidden;transform:translateY(10px);transition:.25s;z-index:99}
+#topBtn.show{opacity:1;visibility:visible;transform:none}
+/* 尊重系统"减弱动态效果"偏好，关闭动画更友好 */
+@media (prefers-reduced-motion:reduce){.card,.sec-head,.scroll-hint{animation:none}}
+
+/* =========================================================================
+   ⑤ 城市寄语 —— 文字居中(flex 双轴居中)
+   ========================================================================= */
+.quote{
+  text-align:center;
+  display:flex;                 /* 开启弹性布局 */
+  flex-direction:column;        /* 主轴：垂直 ↓ */
+  justify-content:center;       /* 主轴居中 */
+  align-items:center;           /* 侧轴居中 */
+  padding:80px 26px;
+}
+.quote i{font-style:normal;font-size:40px}
+.quote blockquote{font-family:"STKaiti","KaiTi",serif;font-size:clamp(20px,3vw,28px);color:var(--green-d);line-height:2;max-width:680px}
+.quote blockquote b{color:var(--orange)}
+.quote p{color:var(--muted);font-size:14px;margin-top:12px}
+
+/* =========================================================================
+   ⑥ 页脚 —— Flex 均分三栏(flex:1 平分)
+   ========================================================================= */
+footer{background:#1f3a32;color:#cdd9d3;margin-top:70px;padding:48px 22px 22px}
+/* 页脚主体：flex 横向排布三栏，每栏 flex:1 平分剩余空间 */
+.foot-inner{
+  max-width:1100px;margin:0 auto;
+  display:flex;                 /* 开启弹性布局 */
+  flex-direction:row;           /* 主轴：水平 → */
+  justify-content:space-between;/* 主轴分配：三栏两端都对齐 */
+  align-items:center;           /* 侧轴：三栏垂直居中 */
+  gap:30px;flex-wrap:wrap;      /* 窄屏允许换行 */
+}
+/* 三个栏目：flex 简写 flex:1 1 200px → 可放大平分空间(1)、可缩小(1)、基础宽200px */
+.foot-col{
+  flex:1 1 200px;               /* flex 简写知识点：平均分摊宽度 */
+  display:flex;                 /* 栏目内部纵向排列 */
+  flex-direction:column;        /* 主轴：垂直 ↓ */
+  justify-content:flex-start;   /* 主轴起点对齐 */
+  align-items:flex-start;       /* 侧轴起点对齐 */
+}
+.foot-col h4{color:#fff;font-size:16px;margin-bottom:12px;position:relative;padding-left:12px}
+.foot-col h4::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:4px;border-radius:2px;background:var(--orange)}
+.foot-col a,.foot-col p{font-size:13.5px;color:#a9bbb2;margin:5px 0;display:flex;align-items:center;gap:8px}
+.foot-col a:hover{color:#fff}
+.qr{width:84px;height:84px;border-radius:10px;background:var(--cream);display:flex;justify-content:center;align-items:center;font-size:34px;color:var(--green)}
+.foot-bottom{max-width:1100px;margin:26px auto 0;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);text-align:center;font-size:12.5px;color:#8aa097}
+
+/* =========================================================================
+   ⑦ 简单响应式 —— 屏幕变窄时导航与页脚自动调整
+   ========================================================================= */
+@media (max-width:760px){
+  /* 导航：允许换行，高度自适应，logo 与菜单上下排列 */
+  .nav-inner{height:auto;padding:12px 18px;flex-direction:column;justify-content:center;align-items:center;gap:10px}
+  .menu{flex-wrap:wrap;justify-content:center}
+  .menu a{font-size:13px;padding:6px 10px}
+  .banner{height:70vh}
+  /* 页脚：变为纵向排列、居中对齐 */
+  .foot-inner{flex-direction:column;align-items:center;text-align:center}
+  .foot-col{align-items:center}
+  .foot-col h4{padding-left:0}
+  .foot-col h4::before{display:none}
+  section{padding-top:48px}
+}

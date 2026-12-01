@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>轮播图静态效果</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #f0f2f5;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        /* 轮播图外层容器 */
+        .carousel {
+            position: relative;
+            width: 800px;
+            height: 450px;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        /* 图片轨道：横向排列所有图片 */
+        .carousel-track {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        /* 每一张幻灯片 */
+        .slide {
+            flex: 0 0 100%;
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* 图片上的文字说明 */
+        .slide-caption {
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            padding: 40px 30px 20px;
+            color: #fff;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+            font-size: 22px;
+            letter-spacing: 2px;
+        }
+
+        /* 左右切换按钮 */
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 44px;
+            height: 44px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.35);
+            color: #fff;
+            font-size: 22px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background 0.3s;
+            z-index: 10;
+        }
+
+        .carousel-btn:hover {
+            background: rgba(0, 0, 0, 0.65);
+        }
+
+        .carousel-btn.prev {
+            left: 20px;
+        }
+
+        .carousel-btn.next {
+            right: 20px;
+        }
+
+        /* 底部指示点 */
+        .carousel-dots {
+            position: absolute;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .carousel-dots .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .carousel-dots .dot.active {
+            background: #fff;
+            width: 26px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="carousel" id="carousel">
+        <!-- 图片轨道 -->
+        <div class="carousel-track" id="track">
+            <div class="slide">
+                <img src="https://picsum.photos/id/1015/800/450" alt="风景1">
+                <div class="slide-caption">第一张：山间湖泊</div>
+            </div>
+            <div class="slide">
+                <img src="https://picsum.photos/id/1016/800/450" alt="风景2">
+                <div class="slide-caption">第二张：雪山松林</div>
+            </div>
+            <div class="slide">
+                <img src="https://picsum.photos/id/1018/800/450" alt="风景3">
+                <div class="slide-caption">第三张：田园风光</div>
+            </div>
+            <div class="slide">
+                <img src="https://picsum.photos/id/1020/800/450" alt="风景4">
+                <div class="slide-caption">第四张：森林小径</div>
+            </div>
+        </div>
+
+        
+        <button class="carousel-btn prev" id="prevBtn" aria-label="上一张">&#10094;</button>
+        <button class="carousel-btn next" id="nextBtn" aria-label="下一张">&#10095;</button>
+
+        
+        <div class="carousel-dots" id="dots"></div>
+    </div>
+
+    <script>
+        (function () {
+            const track = document.getElementById('track');
+            const dotsContainer = document.getElementById('dots');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const slides = track.querySelectorAll('.slide');
+            const total = slides.length;
+
+            let currentIndex = 0;
+            let timer = null;
+
+            
+            function buildDots() {
+                for (let i = 0; i < total; i++) {
+                    const dot = document.createElement('span');
+                    dot.classList.add('dot');
+                    if (i === 0) dot.classList.add('active');
+                    dot.addEventListener('click', () => goTo(i));
+                    dotsContainer.appendChild(dot);
+                }
+            }
+
+            
+            function updateDots() {
+                const dots = dotsContainer.querySelectorAll('.dot');
+                dots.forEach((dot, i) => {
+                    dot.classList.toggle('active', i === currentIndex);
+                });
+            }
+
+           
+            function goTo(index) {
+                currentIndex = (index + total) % total; // 循环
+                track.style.transform = `translateX(-${currentIndex * 100}%)`;
+                updateDots();
+            }
+
+            
+            function next() {
+                goTo(currentIndex + 1);
+            }
+            function prev() {
+                goTo(currentIndex - 1);
+            }
+
+            function startAutoPlay() {
+                stopAutoPlay();
+                timer = setInterval(next, 3000);
+            }
+            function stopAutoPlay() {
+                if (timer) clearInterval(timer);
+                timer = null;
+            }
+
+          
+            nextBtn.addEventListener('click', () => {
+                next();
+                startAutoPlay();
+            });
+            prevBtn.addEventListener('click', () => {
+                prev();
+                startAutoPlay();
+            });
+
+            
+            const carousel = document.getElementById('carousel');
+            carousel.addEventListener('mouseenter', stopAutoPlay);
+            carousel.addEventListener('mouseleave', startAutoPlay);
+
+            
+            buildDots();
+            startAutoPlay();
+        })();
+    </script>
+
+</body>
+</html>

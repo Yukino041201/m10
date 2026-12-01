@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>盒子模型实训 · 页面目录</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #eef1ee;
+            font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+        }
+        .wrap {
+            width: 840px;
+            padding: 34px 38px 40px;
+            background: #fff;
+            border-radius: 14px;
+            box-shadow: 0 12px 34px rgba(0, 0, 0, .12);
+        }
+        h1 { margin: 0 0 8px; font-size: 26px; color: #23352c; }
+        p.sub { margin: 0 0 26px; color: #7b8a80; font-size: 14px; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        a.card {
+            display: block;
+            padding: 20px 22px;
+            border: 1px solid #dfe7e1;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #23352c;
+            background: #fbfdfb;
+            transition: .18s ease;
+        }
+        a.card:hover { border-color: #739311; transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,.08); }
+        .card b { display: block; font-size: 19px; margin-bottom: 6px; }
+        .card span { font-size: 13px; color: #7b8a80; line-height: 1.6; }
+        .tag { display: inline-block; margin-bottom: 12px; padding: 3px 9px; border-radius: 99px; background: #eef5e3; color: #5b741a; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <main class="wrap">
+        <h1>盒子模型实训 · 页面目录</h1>
+        <p class="sub">点击卡片打开对应页面</p>
+        <div class="grid">
+            <a class="card" href="index.html">
+                <span class="tag">项目 1</span>
+                <b>京东商品导购</b>
+                <span>740 × 620 导购区，3 × 2 商品卡片，凹槽边框与悬停虚线效果。</span>
+            </a>
+            <a class="card" href="pets.html">
+                <span class="tag">项目 2</span>
+                <b>爱宠知识</b>
+                <span>370 × 550 绿色纹理卡片，350 × 460 白色内容区，48px 列表行高。</span>
+            </a>
+            <a class="card" href="books.html">
+                <span class="tag">拓展 1</span>
+                <b>文轩图书榜</b>
+                <span>图书封面、榜单标题、作者信息、简介与价格区。</span>
+            </a>
+            <a class="card" href="street.html">
+                <span class="tag">拓展 2</span>
+                <b>巴城老街风景</b>
+                <span>绿色标题栏、首行缩进 2 字符的段落与四张老街图片。</span>
+            </a>
+        </div>
+    </main>
+</body>
+</html>

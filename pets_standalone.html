@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="盒子模型实训：爱宠知识页面">
+    <title>爱宠知识</title>
+    <style>
+@charset "utf-8";
+
+/* ============ 公共基础 ============ */
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Microsoft YaHei", "微软雅黑", "SimSun", Arial, sans-serif;
+    color: #222;
+}
+
+a {
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* ============ 项目 1：京东商品导购 ============ */
+.jd-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fdfdfd;
+}
+
+.jd-panel {
+    width: 740px;
+    height: 620px;
+    padding: 18px 36px 0;
+    background: #fff;
+    border: 2px solid #2fb3e8;
+    border-radius: 15px;
+    box-shadow: 0 0 0 1px rgba(47, 179, 232, 0.08);
+}
+
+.jd-panel h1 {
+    margin: 8px 0 18px;
+    font-size: 34px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: #e60012;
+    text-align: center;
+    letter-spacing: 2px;
+}
+
+.jd-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 206px);
+    grid-auto-rows: 224px;
+    gap: 24px 22px;
+    justify-content: center;
+}
+
+.jd-item {
+    display: block;
+    width: 206px;
+    height: 224px;
+    background: #fff;
+    border: 10px groove #9966cc;
+    box-shadow: 8px 8px 10px #ccc;
+    text-decoration: none;
+    transition: border-color 0.18s ease, border-style 0.18s ease,
+        transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.jd-item img {
+    display: block;
+    width: 186px;
+    height: 204px;
+    object-fit: cover;
+}
+
+.jd-item:hover,
+.jd-item:focus-visible {
+    border-style: dashed;
+    border-color: #9999cc;
+    transform: translateY(-2px);
+    box-shadow: 9px 10px 12px #ccc;
+    outline: none;
+}
+
+/* ============ 项目 2：爱宠知识 ============ */
+.pets-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e9ece7;
+}
+
+.pet-card {
+    width: 370px;
+    height: 550px;
+    padding: 18px 10px 10px;
+    border-radius: 15px;
+    background: url("data:image/gif;base64,R0lGODlhEAAQAMQAAAAAAP///5bGSZfHSpXFSpfHTJjITZnIT5jIUJrJU5zKVKDNWaTPYZjHTKPNXKHMW6TOYP///wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACH5BAEAABEALAAAAAAQABAAAAVO4NGMZGk2QqquLMq+qisMC8Q4yesiTO8/hBWq4CsyFkLBwlgsxAQ2Zi+XQkl9VAHqcWUgnoorJFhNcZnfp4Cw9EHS6tQAkTCQk7C8/hUCADs=") repeat;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.pet-card h1 {
+    margin: 0 0 14px 18px;
+    padding-left: 14px;
+    border-left: 6px solid #bbeb2c;
+    font-size: 34px;
+    line-height: 1.2;
+    color: #fff;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 2px rgba(0, 0, 0, 0.18);
+}
+
+.pet-inner {
+    width: 350px;
+    height: 460px;
+    padding: 14px 0;
+    overflow: hidden;
+    background: #fff;
+    border-radius: 4px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+}
+
+.pet-list {
+    margin: 0;
+    padding: 0 8px;
+    list-style: none;
+}
+
+.pet-list li {
+    height: 48px;
+    display: flex;
+    align-items: center;
+    padding-left: 28px;
+    border-bottom: 1px dashed #ccc;
+    background: url("data:image/gif;base64,R0lGODlhDAAMAOYAAAAAAP/////9/v/9//v///X89Pb79fL56d/uxebx0+bw1ez0353GTp7FUq/Sbtrqu9vqv+bx0Z7GS57GTJ/FTKDITp7ETZ7FTp/FTqDHUJ/GT6DGT57FUJ7DT5/EUKDFUaHGUp7DUaDFVKPIVqXJW6TIWrfTfLvXgrzXhsPbkcPaksndntTks+fv16DGTKHETKHETqPGUKDDT6HDUqfIV7LQcL7WiMXbk9Diptzpvefw0ejx0ujx1KHCTaLDTqfHWLTPcLjSd8DXhb/UheLsydflsO/04O7z3f//+/7+/v///wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACH5BAEAAEoALAAAAAAMAAwAAAdlgAGCg4SFAy0/OEkQEYREOg8eQ0UeMoQbMQQ7BQgkKYQ5QgYrQSYqB4MjN0clLxocMTRGgggsJy4WIhcwDQ6XHRUTFy8wH4Q1DBQYPj0aQINICSAeEhwZITyFCjYzFygLAoXigoEAOw==") no-repeat 2px center;
+}
+
+.pet-list li:last-child {
+    border-bottom: 0;
+}
+
+.pet-list a {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    font-size: 18px;
+    line-height: 1.3;
+    color: #333;
+    text-decoration: none;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    letter-spacing: -0.6px;
+}
+
+.pet-list a:hover,
+.pet-list a:focus-visible {
+    font-weight: 700;
+    color: #739311;
+    text-shadow: 1px 1px 2px #bbeb2c;
+    outline: none;
+}
+
+/* ============ 拓展 1：文轩图书榜 ============ */
+.books-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    background: #f1f3f4;
+}
+
+.book-panel {
+    width: 920px;
+    padding: 34px 40px 38px;
+    background: #fff;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+}
+
+.book-panel .page-title {
+    margin: 0 0 26px;
+    padding-left: 12px;
+    border-left: 4px solid #2b78b8;
+    font-size: 22px;
+    line-height: 1.2;
+    color: #333;
+}
+
+.book-item {
+    display: flex;
+    gap: 26px;
+    padding: 22px 0;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+}
+
+.book-cover {
+    flex: 0 0 150px;
+    width: 150px;
+    height: 200px;
+    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.22);
+}
+
+.book-cover img {
+    display: block;
+    width: 150px;
+    height: 200px;
+    object-fit: cover;
+}
+
+.book-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.book-info h2 {
+    margin: 0 0 10px;
+    font-size: 22px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: #333;
+}
+
+.book-info .num {
+    color: #e60012;
+    font-weight: 700;
+}
+
+.book-info .reviews {
+    margin: 0 0 8px;
+    font-size: 14px;
+    color: #999;
+}
+
+.book-info .meta {
+    margin: 0 0 12px;
+    font-size: 14px;
+    color: #666;
+}
+
+.book-info .meta span {
+    color: #c00;
+}
+
+.book-info .desc {
+    margin: 0 0 18px;
+    font-size: 14px;
+    line-height: 1.9;
+    color: #666;
+}
+
+.book-info .price-line {
+    margin: 0;
+    font-size: 14px;
+    color: #666;
+}
+
+.book-info .price-line strong {
+    font-size: 20px;
+    color: #e60012;
+}
+
+.book-info .price-line .list-price {
+    margin-left: 10px;
+    color: #999;
+}
+
+.book-info .buy,
+.book-info .fav {
+    display: inline-block;
+    margin-right: 10px;
+    padding: 5px 16px;
+    border-radius: 3px;
+    font-size: 14px;
+    color: #fff;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.book-info .buy {
+    background: #e60012;
+}
+
+.book-info .fav {
+    background: #f5a623;
+}
+
+/* ============ 拓展 2：巴城老街风景 ============ */
+.street-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    background: #eef0ed;
+}
+
+.street-panel {
+    width: 860px;
+    padding: 24px;
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+}
+
+.street-head {
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 28px;
+    background: #07824d;
+}
+
+.street-head h1 {
+    margin: 0;
+    font-size: 32px;
+    line-height: 1;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 2px;
+}
+
+.street-text {
+    margin: 30px 18px 28px;
+    font-size: 28px;
+    line-height: 1.5;
+    letter-spacing: 2px;
+    color: #222;
+    text-indent: 2em;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+
+.street-gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 190px);
+    gap: 12px;
+    justify-content: center;
+}
+
+.street-gallery img {
+    display: block;
+    width: 190px;
+    height: 130px;
+    object-fit: cover;
+    border: 3px solid #07824d;
+}
+
+/* ============ 小屏幕兼容 ============ */
+@media (max-width: 780px) {
+    .jd-panel {
+        width: 96vw;
+        height: auto;
+        min-height: 620px;
+        padding: 18px 12px 28px;
+    }
+
+    .jd-grid {
+        grid-template-columns: repeat(2, 206px);
+    }
+
+    .book-panel,
+    .street-panel {
+        width: 96vw;
+        padding: 22px;
+    }
+
+    .book-item {
+        flex-direction: column;
+    }
+
+    .street-text {
+        font-size: 22px;
+    }
+
+    .street-gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .street-gallery img {
+        width: 100%;
+        height: 140px;
+    }
+}
+
+@media (max-width: 450px) {
+    .pet-card {
+        transform: scale(0.88);
+        transform-origin: center;
+    }
+
+    .jd-grid {
+        grid-template-columns: 206px;
+    }
+}
+
+</style>
+</head>
+<body class="pets-page">
+    <main class="pet-card" aria-labelledby="pet-title">
+        <h1 id="pet-title">爱宠知识</h1>
+
+        <div class="pet-inner">
+            <ul class="pet-list">
+                <li><a href="#">养狗比养猫对健康更有利</a></li>
+                <li><a href="#">日本正宗柴犬亮相，你怎么看柴犬？</a></li>
+                <li><a href="#">狗狗歌曲《新年旺旺》</a></li>
+                <li><a href="#">带宠兜风，开车带宠需要注意什么？</a></li>
+                <li><a href="#">【爆笑】这狗狗太不给力了！</a></li>
+                <li><a href="#">狗狗与男童相同着装拍有爱造型照</a></li>
+                <li><a href="#">狗狗各个阶段健康大事件</a></li>
+                <li><a href="#">调皮宠物狗陷在沙发里的搞笑瞬间</a></li>
+                <li><a href="#">为什么每次大小便后，会用脚踢土？</a></li>
+            </ul>
+        </div>
+    </main>
+</body>
+</html>
